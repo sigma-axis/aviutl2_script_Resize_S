@@ -3,13 +3,14 @@ project:
   variables:
     NAME: Resize_S
     AUTHOR: σ軸
-    LEAST_AVIUTL_VERSION: "2005400"
-    LEAST_AVIUTL_VERSION_STRING: "2.0.54"
+    PUBLISH_PAGE: https://github.com/sigma-axis/aviutl2_script_Resize_S
+    LEAST_AVIUTL_VERSION: "2010800"
+    LEAST_AVIUTL_VERSION_STRING: "2.1.8"
 
 package:
   id: Resize_S
   name: 拡大縮小スクリプト Resize_S
-  version: v1.33
+  version: v1.34-wip
   information: "{name} {version} by {AUTHOR}"
   script_sub_dir: ""
   uninstall_sub_folder_file: false
@@ -35,8 +36,6 @@ package:
       dest: Script/{id}/README.md
     - src: LICENSE
       dest: Script/{id}/LICENSE
-    - src: Tooltip.aul2
-      dest: Language/Default.{id}.aul2
   file_name: package.au2pkg.zip
 
 build:
@@ -50,3 +49,9 @@ scripts:
         path: script/resize/main.lua
       - label: ボックスリサイズσ
         path: script/box/main.lua
+
+language:
+  files:
+    - path: build/Default.Resize_S.aul2
+      text: false
+      tooltip: true

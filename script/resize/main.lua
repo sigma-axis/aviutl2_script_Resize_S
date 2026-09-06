@@ -1,4 +1,5 @@
 --information:リサイズσ@Resize_S ${PACKAGE_VERSION} by ${AUTHOR}
+---$script_tips:指定したアルゴリズムで画像に拡大縮小フィルタを適用します．
 --label:Resize_S
 --require:${LEAST_AVIUTL_VERSION}
 ---$track:拡大率, min = 0, max = 5000, step = 0.001, scale = 0.04
@@ -37,6 +38,14 @@ local downscale = 5
 local move_center = false
 
 --group:その他,false
+---$tips:PI = {
+---     :  zoom: number?,
+---     :  sz: table? { x, y },
+---     :  absolute: boolean|number|nil,
+---     :  upscale: string?,
+---     :  downscale: string?,
+---     :  move_center: boolean|number|nil,
+---     :}
 ---$value:PI
 local PI = {}
 
@@ -93,16 +102,6 @@ local obj, math, tonumber, type = obj, math, tonumber, type;
 --#region PI / normalize parameters.
 
 -- take parameters.
---[==[
-	PI = {
-		zoom:        number?,
-		sz:          table? { x, y },
-		absolute:    boolean|number|nil,
-		upscale:     string?,
-		downscale:   string?,
-		move_center: boolean|number|nil,
-	}
---]==]
 local function as_bool(t, v)
 	if type(t) == "boolean" then return t;
 	elseif type(t) == "number" then return t ~= 0;
@@ -138,7 +137,7 @@ move_center = as_bool(PI.move_center, move_center);
 zoom = math.max(zoom / 100, 0);
 sz_x, sz_y = math.max(sz_x, 0), math.max(sz_y, 0);
 if absolute then
-	sz_x, sz_y = math.floor(sz_x), math.floor(sz_y);
+	sz_x, sz_y = math.floor(0.5 + sz_x), math.floor(0.5 + sz_y);
 else sz_x, sz_y = sz_x / 100, sz_y / 100 end
 upscale = math.min(math.max(math.floor(0.5 + upscale), 0), 5);
 downscale = math.min(math.max(math.floor(0.5 + downscale), 0), 5);

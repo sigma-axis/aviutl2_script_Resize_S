@@ -1,4 +1,5 @@
 --information:ボックスリサイズσ@Resize_S ${PACKAGE_VERSION} by ${AUTHOR}
+---$script_tips:指定したサイズの矩形に合うように拡大縮小フィルタを適用します．
 --label:Resize_S
 --require:${LEAST_AVIUTL_VERSION}
 ---$track:X, min = 0, max = 4000, step = 1, scale = 0.25
@@ -7,9 +8,12 @@ local width = 256
 ---$track:Y, min = 0, max = 4000, step = 1, scale = 0.25
 local height = 256
 
+---$tips:幅と高さの設定を無視してシーンのサイズに合わせます．
 ---$checksection:背景サイズ
 local screen_size = false
 
+--hide@width:screen_size==1
+--hide@height:screen_size==1
 ---$select:モード
 ---内接最大 = 0
 ---外接最小 = 1
@@ -31,6 +35,7 @@ local dir = 0
 ---Lanczos3 = 5
 local upscale = 5
 
+--hide@upscale:dir==2
 ---$select:縮小方法
 ---最近傍法 = 0
 ---単純平均 = 1
@@ -40,10 +45,13 @@ local upscale = 5
 ---Lanczos3 = 5
 local downscale = 5
 
+--hide@downscale:dir==1
 --group:整列,false
+---$tips:「余白/クリッピング」が ON のときのみ有効．余白やクリッピングのバランスを調整．
 ---$track:水平揃え, min = -100, max = 100, step = 0.001
 local align_x = 0
 
+---$tips:「余白/クリッピング」が ON のときのみ有効．余白やクリッピングのバランスを調整．
 ---$track:垂直揃え, min = -100, max = 100, step = 0.001
 local align_y = 0
 
@@ -51,29 +59,30 @@ local align_y = 0
 local move_center = true
 
 --group
+---$tips:縦横比が一致しないとき，余白を残したりはみ出た部分をクリッピングして縦横比を一致させます．
 ---$checksection:余白/クリッピング
 local crop_pad = true
 
+--hide@align_x:crop_pad==0
+--hide@align_y:crop_pad==0
 --group:その他,false
+---$tips:PI = {
+---     :  sz: table? { x, y },
+---     :  screen_size: boolean|number|nil
+---     :  mode: string?,
+---     :  dir: string?,
+---     :  upscale: string?,
+---     :  downscale: string?,
+---     :  align: table? { ax, ay },
+---     :  move_center: boolean|number|nil,
+---     :  crop_pad: boolean|number|nil,
+---     :}
 ---$value:PI
 local PI = {}
 
 local obj, math, tonumber, type = obj, math, tonumber, type;
 
 -- take parameters.
---[==[
-	PI = {
-		sz:          	table? { x, y },
-		screen_size:	boolean|number|nil
-		mode:        	string?,
-		dir:         	string?,
-		upscale:     	string?,
-		downscale:   	string?,
-		align:       	table? { ax, ay },
-		move_center: 	boolean|number|nil,
-		crop_pad:    	boolean|number|nil,
-	}
---]==]
 local function as_bool(t, v)
 	if type(t) == "boolean" then return t;
 	elseif type(t) == "number" then return t ~= 0;

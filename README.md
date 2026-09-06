@@ -37,7 +37,7 @@
 
   http://spring-fragrance.mints.ne.jp/aviutl
 
-  - `2.0.54` で動作確認済み．
+  - `2.1.8` で動作確認済み．
 
 ##  導入方法
 
@@ -242,6 +242,12 @@ Although, usage documentations for this script in languages other than Japanese 
 }
 ```
 - テキストボックスには冒頭末尾の波括弧 (`{}`) を省略して記述してください．
+
+## 次の改版予定
+
+- **v1.34** (2026-??-??)
+
+  - 一部設定項目を条件によって非表示にするように．
 
 ## 改版履歴
 
