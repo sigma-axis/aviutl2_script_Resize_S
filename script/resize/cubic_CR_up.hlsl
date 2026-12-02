@@ -15,10 +15,10 @@ float4 cubic_CR_up(float4 pos : SV_Position) : SV_Target
 	src_x_f -= src_x_i;
 
 	float4 sum = 0.0;
-	sum += ker1(src_x_f + 1) * load(src_x_i - 1, y);
-	sum += ker0(src_x_f    ) * load(src_x_i    , y);
-	sum += ker0(1 - src_x_f) * load(src_x_i + 1, y);
-	sum += ker1(2 - src_x_f) * load(src_x_i + 2, y);
+	sum += ker1(src_x_f + 1) * to_lin(load(src_x_i - 1, y));
+	sum += ker0(src_x_f    ) * to_lin(load(src_x_i    , y));
+	sum += ker0(1 - src_x_f) * to_lin(load(src_x_i + 1, y));
+	sum += ker1(2 - src_x_f) * to_lin(load(src_x_i + 2, y));
 
-	return sum;
+	return from_lin(sum);
 }

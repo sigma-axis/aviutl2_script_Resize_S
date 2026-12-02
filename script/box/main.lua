@@ -46,6 +46,9 @@ local upscale = 5
 local downscale = 5
 
 --hide@downscale:dir==1
+---$checksection:ガンマ補正
+local gamma_corr = true
+
 --group:整列,false
 ---$tips:「余白/クリッピング」が ON のときのみ有効．余白やクリッピングのバランスを調整．
 ---$track:水平揃え, min = -100, max = 100, step = 0.001
@@ -73,6 +76,7 @@ local crop_pad = true
 ---     :  dir: string?,
 ---     :  upscale: string?,
 ---     :  downscale: string?,
+---     :  gamma_corr: boolean|number|nil,
 ---     :  align: table? { ax, ay },
 ---     :  move_center: boolean|number|nil,
 ---     :  crop_pad: boolean|number|nil,
@@ -125,6 +129,7 @@ else
 	};
 	dn_name = num2name[tonumber(PI.downscale) or downscale] or num2name[5];
 end
+gamma_corr = as_bool(PI.gamma_corr, gamma_corr);
 if type(PI.align) == "table" then
 	align_x = tonumber(PI.align[1]) or align_x;
 	align_y = tonumber(PI.align[2]) or align_y;
@@ -198,7 +203,8 @@ if W ~= w or H ~= h then
 		absolute = true,
 		upscale = %q,
 		downscale = %q,
-	]]):format(W, H, move_center, up_name, dn_name));
+		gamma_corr = %s,
+	]]):format(W, H, move_center, up_name, dn_name, gamma_corr and "true" or "false"));
 end
 
 -- process cropping and padding.

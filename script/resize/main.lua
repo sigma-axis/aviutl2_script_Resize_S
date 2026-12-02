@@ -33,6 +33,9 @@ local upscale = 5
 ---Lanczos3 = 5
 local downscale = 5
 
+---$checksection:ガンマ補正
+local gamma_corr = true
+
 --group
 ---$checksection:中心の位置を変更
 local move_center = false
@@ -44,6 +47,7 @@ local move_center = false
 ---     :  absolute: boolean|number|nil,
 ---     :  upscale: string?,
 ---     :  downscale: string?,
+---     :  gamma_corr: boolean|number|nil,
 ---     :  move_center: boolean|number|nil,
 ---     :}
 ---$value:PI
@@ -131,6 +135,7 @@ if PI.downscale then
 	};
 	downscale = name2num[PI.downscale] or downscale;
 end
+gamma_corr = as_bool(PI.gamma_corr, gamma_corr);
 move_center = as_bool(PI.move_center, move_center);
 
 -- normalize paramters.
@@ -179,14 +184,16 @@ local shader_x, shader_y =
 obj.clearbuffer(cache_name, h, W);
 obj.pixelshader(shader_x, cache_name, "object",
 {
-	W / w, w / W, w
+	W / w, w / W, w;
+	gamma_corr and 1 or 0;
 });
 
 -- then along y-axis.
 obj.clearbuffer("object", W, H);
 obj.pixelshader(shader_y, "object", cache_name,
 {
-	H / h, h / H, h
+	H / h, h / H, h;
+	gamma_corr and 1 or 0;
 });
 
 -- adjust the center.

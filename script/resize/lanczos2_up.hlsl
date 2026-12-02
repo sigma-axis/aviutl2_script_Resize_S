@@ -14,10 +14,10 @@ float4 lanczos2_up(float4 pos : SV_Position) : SV_Target
 	src_x_f -= src_x_i;
 
 	float4 sum = 0.0; float wt = 0.0, w;
-	w = ker(src_x_f + 1); sum += w * load(src_x_i - 1, y); wt += w;
-	w = ker(src_x_f    ); sum += w * load(src_x_i    , y); wt += w;
-	w = ker(src_x_f - 1); sum += w * load(src_x_i + 1, y); wt += w;
-	w = ker(src_x_f - 2); sum += w * load(src_x_i + 2, y); wt += w;
+	w = ker(src_x_f + 1); sum += w * to_lin(load(src_x_i - 1, y)); wt += w;
+	w = ker(src_x_f    ); sum += w * to_lin(load(src_x_i    , y)); wt += w;
+	w = ker(src_x_f - 1); sum += w * to_lin(load(src_x_i + 1, y)); wt += w;
+	w = ker(src_x_f - 2); sum += w * to_lin(load(src_x_i + 2, y)); wt += w;
 
-	return sum / wt;
+	return from_lin(sum / wt);
 }

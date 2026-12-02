@@ -13,9 +13,9 @@ float4 bilinear_dn(float4 pos : SV_Position) : SV_Target
 	float4 sum = 0.0; float wt = 0.0;
 	for (int x = src_x_i[0]; x < src_x_i[1]; x++) {
 		const float w = ker(t);
-		sum += w * load(x, y);
+		sum += w * to_lin(load(x, y));
 		wt += w; t += zoom;
 	}
 
-	return sum / wt;
+	return from_lin(sum / wt);
 }

@@ -5,5 +5,5 @@ float4 bilinear_up(float4 pos : SV_Position) : SV_Target
 	const int src_x_i = floor(src_x_f);
 	src_x_f -= src_x_i;
 
-	return lerp(load(src_x_i, y), load(src_x_i + 1, y), src_x_f);
+	return from_lin(lerp(to_lin(load(src_x_i, y)), to_lin(load(src_x_i + 1, y)), src_x_f));
 }

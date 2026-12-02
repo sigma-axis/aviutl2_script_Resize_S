@@ -37,7 +37,7 @@
 
   http://spring-fragrance.mints.ne.jp/aviutl
 
-  - `2.1.8` で動作確認済み．
+  - `2.1.20` で動作確認済み．
 
 ##  導入方法
 
@@ -124,6 +124,14 @@ Although, usage documentations for this script in languages other than Japanese 
 
 初期値は `Lanczos3` です．
 
+### ガンマ補正
+
+[「拡大方法」や「縮小方法」](#拡大方法--縮小方法)に `最近傍法` 以外を指定している場合のみ有効な設定です．
+
+拡大縮小での平均計算を，ガンマ補正を外した線形色空間で行います．人の目で元画像と近い色合いに見えやすくなります．
+
+初期値は ON.
+
 ### PI
 
 パラメタインジェクション (parameter injection) です．初期値は空欄. テーブル型の中身として解釈され，各種パラメタの代替値として使用されます．また，任意のスクリプトコードを実行する記述領域にもなります．
@@ -135,6 +143,7 @@ Although, usage documentations for this script in languages other than Japanese 
   absolute = bool,    -- boolean 型で "ピクセル数でサイズ指定" の項目を上書き，または nil. 0 を false, 0 以外を true 扱いとして number 型も可能．
   upscale = str,      -- string 型で "拡大方法" の項目を上書き，または nil.
   downscale = str,    -- string 型で "縮小方法" の項目を上書き，または nil.
+  gamma_corr = bool,  -- boolean 型で "ガンマ補正" の項目を上書き，または nil. 0 を false, 0 以外を true 扱いとして number 型も可能．
   move_center = bool, -- boolean 型で "中心の位置を変更" の項目を上書き，または nil. 0 を false, 0 以外を true 扱いとして number 型も可能．
 }
 ```
@@ -218,11 +227,17 @@ Although, usage documentations for this script in languages other than Japanese 
 
 % 単位で最小値は -100, 最大値は 100, 初期値は 0.
 
-### 拡大方法, 縮小方法
+### 拡大方法 / 縮小方法
 
 [「リサイズσ」の「拡大方法」「縮小方法」](#拡大方法--縮小方法)と同様です．
 
 初期値は両方とも `Lanczos3` です．
+
+### ガンマ補正
+
+[「リサイズσ」の「ガンマ補正」](#ガンマ補正)と同様です．
+
+初期値は ON.
 
 ### PI
 
@@ -236,6 +251,7 @@ Although, usage documentations for this script in languages other than Japanese 
   dir = num,          -- number 型で "拡大縮小" の項目を上書き，または nil.
   upscale = num,      -- number 型で "拡大方法" の項目を上書き，または nil.
   downscale = num,    -- number 型で "縮小方法" の項目を上書き，または nil.
+  gamma_corr = bool,  -- boolean 型で "ガンマ補正" の項目を上書き，または nil. 0 を false, 0 以外を true 扱いとして number 型も可能．
   align = { x, y },   -- table 型で "水平揃え", "垂直揃え" の項目を上書き，または nil.
   move_center = bool, -- boolean 型で "中心の位置を変更" の項目を上書き，または nil. 0 を false, 0 以外を true 扱いとして number 型も可能．
   crop_pad = bool,    -- boolean 型で "余白/クリッピング" の項目を上書き，または nil. 0 を false, 0 以外を true 扱いとして number 型も可能．
@@ -243,7 +259,14 @@ Although, usage documentations for this script in languages other than Japanese 
 ```
 - テキストボックスには冒頭末尾の波括弧 (`{}`) を省略して記述してください．
 
-## 改版履歴
+##  次の改版予定
+
+- **v1.40** (2026-??-??)
+
+  - 「ガンマ補正」の設定項目を追加．
+    - **破壊的変更になります．** 初期値は ON で以前までは OFF 相当の挙動でした．以前の挙動に戻す際は OFF に設定しなおしてください．
+
+##  改版履歴
 
 - **v1.34** (2026-09-06)
 
@@ -306,7 +329,7 @@ Although, usage documentations for this script in languages other than Japanese 
   - 初版．
 
 
-## ライセンス
+##  ライセンス
 
 このプログラムの利用・改変・再頒布等に関しては MIT ライセンスに従うものとします．
 
@@ -325,7 +348,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 https://mit-license.org/
 
 
-#  連絡・バグ報告
+# 連絡・バグ報告
 
 - GitHub: https://github.com/sigma-axis
 - Twitter: https://x.com/sigma_axis
