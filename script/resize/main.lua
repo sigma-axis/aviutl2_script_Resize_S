@@ -5,9 +5,11 @@
 ---$track:拡大率, min = 0, max = 5000, step = 0.001, scale = 0.04
 local zoom = 100
 
+---$nolang: name
 ---$track:X, min = 0, max = 5000, step = 0.001, scale = 0.04
 local sz_x = 100
 
+---$nolang: name
 ---$track:Y, min = 0, max = 5000, step = 0.001, scale = 0.04
 local sz_y = 100
 
@@ -15,6 +17,7 @@ local sz_y = 100
 local absolute = false
 
 --group:アルゴリズム,true
+---$nolang: option:Mitchell-Netravali, option:Catmull-Rom, option:Lanczos2, option:Lanczos3
 ---$select:拡大方法
 ---最近傍法 = 0
 ---双線形 = 1
@@ -24,6 +27,7 @@ local absolute = false
 ---Lanczos3 = 5
 local upscale = 5
 
+---$nolang: option:Hamming, option:Lanczos2, option:Lanczos3
 ---$select:縮小方法
 ---最近傍法 = 0
 ---単純平均 = 1
@@ -41,6 +45,7 @@ local gamma_corr = true
 local move_center = false
 
 --group:その他,false
+---$nolang: name
 ---$tips:PI = {
 ---     :  zoom: number?,
 ---     :  sz: table? { x, y },

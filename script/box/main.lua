@@ -2,9 +2,11 @@
 ---$script_tips:指定したサイズの矩形に合うように拡大縮小フィルタを適用します．
 --label:Resize_S
 --require:${LEAST_AVIUTL_VERSION}
+---$nolang: name
 ---$track:X, min = 0, max = 4000, step = 1, scale = 0.25
 local width = 256
 
+---$nolang: name
 ---$track:Y, min = 0, max = 4000, step = 1, scale = 0.25
 local height = 256
 
@@ -26,6 +28,7 @@ local mode = 0
 local dir = 0
 
 --group:アルゴリズム,true
+---$nolang: option:Mitchell-Netravali, option:Catmull-Rom, option:Lanczos2, option:Lanczos3
 ---$select:拡大方法
 ---最近傍法 = 0
 ---双線形 = 1
@@ -36,6 +39,7 @@ local dir = 0
 local upscale = 5
 
 --hide@upscale:dir==2
+---$nolang: option:Hamming, option:Lanczos2, option:Lanczos3
 ---$select:縮小方法
 ---最近傍法 = 0
 ---単純平均 = 1
@@ -69,6 +73,7 @@ local crop_pad = true
 --hide@align_x:crop_pad==0
 --hide@align_y:crop_pad==0
 --group:その他,false
+---$nolang: name
 ---$tips:PI = {
 ---     :  sz: table? { x, y },
 ---     :  screen_size: boolean|number|nil
