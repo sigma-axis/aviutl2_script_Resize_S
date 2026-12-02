@@ -48,10 +48,11 @@
 
 ### For non-Japanese speaking users
 
-You may be able to find language translation file for this script from [this repository](https://github.com/sigma-axis/aviutl2_translations_sigma-axis). 
-Translation files enable names and parameters of the scripts / filters to be displayed in other languages.
+You may be able to find a language translation file for this script in [this repository](https://github.com/sigma-axis/aviutl2_translations_sigma-axis).
 
-Although, usage documentations for this script in languages other than Japanese are not available now.
+Translation files enable the names and parameters of the scripts / filters to be displayed in other languages.
+
+However, usage documentation for this script in languages other than Japanese is not currently available.
 
 ##  リサイズσ
 
@@ -93,7 +94,9 @@ Although, usage documentations for this script in languages other than Japanese 
 
 ####  拡大方法
 
-拡大時に使用するアルゴリズムです．次の選択肢があります．
+拡大時に使用するアルゴリズムです．
+
+次の選択肢があります:
 
 1.  `最近傍法`
     - 標準の「リサイズ」を「補間なし」を ON で適用したのと同じ．
@@ -109,7 +112,9 @@ Although, usage documentations for this script in languages other than Japanese 
 
 ####  縮小方法
 
-縮小時に使用するアルゴリズムです．次の選択肢があります．
+縮小時に使用するアルゴリズムです．
+
+次の選択肢があります:
 
 1.  `最近傍法`
     - 標準の「リサイズ」を「補間なし」を ON で適用したのと同じ．
@@ -118,7 +123,7 @@ Although, usage documentations for this script in languages other than Japanese 
 1.  `双線形`
     - 双線形補間の重みで元画像のピクセルの平均を計算します．
 1.  [`Hamming`](https://en.wikipedia.org/wiki/Window_function#Hamming_window)
-    - 関数の各点での値を重みとして元画像のピクセルの平均を計算します．
+    - フィルタ関数の各サンプル値を重みとして元画像のピクセルの平均を計算します．
 1.  [`Lanczos2`](https://en.wikipedia.org/wiki/Lanczos_resampling)
 1.  [`Lanczos3`](https://en.wikipedia.org/wiki/Lanczos_resampling)
 
@@ -170,7 +175,9 @@ Although, usage documentations for this script in languages other than Japanese 
 
 ### モード
 
-画像サイズを[「X」「Y」や「背景サイズ」](#x--y--背景サイズ)で指定されたサイズにどのように合わせるかを指定します．次の選択肢があります:
+画像サイズを[「X」「Y」や「背景サイズ」](#x--y--背景サイズ)で指定されたサイズにどのように合わせるかを指定します．
+
+次の選択肢があります:
 
 1.  `内接最大`
 
@@ -184,9 +191,9 @@ Although, usage documentations for this script in languages other than Japanese 
 
 ### 拡大縮小
 
-元画像サイズと[「X」「Y」や「背景サイズ」](#x--y--背景サイズ)指定の大小関係に応じて，拡大縮小を制御します．
+元画像サイズと[「X」「Y」や「背景サイズ」](#x--y--背景サイズ)で指定したサイズの大小関係に応じて，拡大縮小を制御します．
 
-次の選択肢があります．
+次の選択肢があります:
 
 1.  `拡縮両方`
 
