@@ -267,6 +267,12 @@ However, usage documentation for this script in languages other than Japanese is
 ```
 - テキストボックスには冒頭末尾の波括弧 (`{}`) を省略して記述してください．
 
+##  次の改版予定
+
+- **v1.41** (2026-12-??)
+
+  - 「ガンマ補正」が ON のとき，半透明ピクセルの処理が正しくなかったのを修正．
+
 ##  改版履歴
 
 - **v1.40** (2026-12-02)

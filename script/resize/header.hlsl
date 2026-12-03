@@ -11,7 +11,7 @@ float4 to_lin(float4 p)
 	float3 c = p.a != 0 ? p.rgb / p.a : 0;
 	static const float4 K = { 0.055, 1 / 1.055, 1 / 12.92, 0.04045 };
 	c = abs(c) <= K.w ? K.z * c : sign(c) * pow((abs(c) + K.x) * K.y, 2.4);
-	return float4(c, p.a);
+	return float4(c * p.a, p.a);
 }
 float4 from_lin(float4 p)
 {
@@ -19,7 +19,7 @@ float4 from_lin(float4 p)
 	float3 c = p.a != 0 ? p.rgb / p.a : 0;
 	static const float4 K = { 0.055, 1.055, 12.92, 0.0031308 };
 	c = abs(c) <= K.w ? K.z * c : sign(c) * (K.y * pow(abs(c), 1 / 2.4) - K.x);
-	return float4(c, p.a);
+	return float4(c * p.a, p.a);
 }
 float4 load(int x, int y)
 {
