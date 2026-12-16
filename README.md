@@ -20,7 +20,7 @@
 
 加えてオブジェクトを特定サイズの矩形内に収めたり，特定サイズの矩形を覆うように拡大するフィルタ効果もあります．
 
-![概要画像](https://github.com/user-attachments/assets/fadca012-c46e-40b2-b029-816f7f0b1ae9)
+![概要画像](https://github.com/user-attachments/assets/35028ffb-00ca-4a98-abc2-50448c93988f)
 
 - 元画像: https://www.pexels.com/photo/vegetables-and-tomatoes-on-cutting-board-255501
 
